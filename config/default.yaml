@@ -1,0 +1,31 @@
+# CNN Pruning Configuration
+# ========================
+# Default configuration for structural pruning of torchvision CNN models.
+
+# Model settings
+model:
+  name: "resnet50"          # torchvision model name
+  pretrained: true           # load pretrained ImageNet weights
+  num_classes: 1000          # number of output classes
+
+# Pruning settings
+pruning:
+  method: "magnitude"        # importance: magnitude, taylor, hessian, random
+  pruner_type: "group_norm"  # pruner: group_norm, magnitude, bn_scale, growing_reg
+  pruning_ratio: 0.5         # fraction of channels to remove (0.0 to 1.0)
+  global_pruning: false      # global (cross-layer) vs local (per-layer) ranking
+  iterative_steps: 1         # number of iterative pruning rounds
+  max_pruning_ratio: 1.0     # safety cap on per-layer pruning
+  round_to: null             # round channels to multiples (e.g., 8 for hardware)
+
+  # Importance estimator settings
+  importance:
+    p: 2                     # norm degree (1=L1, 2=L2)
+    group_reduction: "mean"  # group aggregation: mean, sum, max, prod, first
+    normalizer: "mean"       # score normalization: mean, sum, max, standarization
+
+# Output settings
+output:
+  save_model: true           # save the pruned model
+  save_path: "outputs/"      # directory for saved models
+  interactive: false         # use interactive pruning mode (inspect each group)
